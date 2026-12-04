@@ -1,0 +1,17 @@
+{
+  "name": "따뜻한 한 잔 · 사무실 카페",
+  "short_name": "따뜻한 한 잔",
+  "description": "직장인 힐링 방치형 웹게임 — 사무실 책상 위 작은 카페",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7efe2",
+  "theme_color": "#f7efe2",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
