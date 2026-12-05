@@ -1,5 +1,5 @@
 /* Service worker for 따뜻한 한 잔 · 사무실 카페 — offline-first shell */
-const CACHE = 'office-cafe-pwa-v1';
+const CACHE = 'office-cafe-pwa-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -24,9 +24,25 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+/* 새로 고침 때는 항상 최신 index.html을 먼저 확인하고, 오프라인이면 캐시로 대신한다. */
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
+
+  if (req.mode === 'navigate') {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE).then((cache) => cache.put('./index.html', copy)).catch(() => {});
+          }
+          return res;
+        })
+        .catch(() => caches.match('./index.html', { ignoreSearch: true }))
+    );
+    return;
+  }
 
   event.respondWith(
     caches.match(req, { ignoreSearch: true }).then((cached) => {
@@ -37,11 +53,6 @@ self.addEventListener('fetch', (event) => {
           caches.open(CACHE).then((cache) => cache.put(req, copy)).catch(() => {});
         }
         return res;
-      }).catch(() => {
-        if (req.mode === 'navigate') {
-          return caches.match('./index.html');
-        }
-        return Response.error();
       });
     })
   );
